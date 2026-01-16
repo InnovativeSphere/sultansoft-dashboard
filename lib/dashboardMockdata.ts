@@ -155,5 +155,5 @@ export const overallCourses: OverallCourses = {
 export const exploreCard: ExploreCard = {
   title:
     "Explore variety of courses we offer, and discover how they can help you enhance your knowledge, develop new skills, and advance your career to the next level.",
-  cta: "Explore courses",
+  cta: "Courses",
 };

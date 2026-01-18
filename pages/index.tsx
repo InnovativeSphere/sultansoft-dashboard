@@ -47,15 +47,6 @@ export default function Dashboard(): JSX.Element {
 
       <div className="relative z-10 space-y-3 text-white p-4 mt-2">
         {/* User profile */}
-        <div className="flex justify-end">
-          <div className="flex items-center gap-2">
-            <FaUserCircle className="text-white text-2xl" />
-            <div className="text-right leading-tight">
-              <p className="text-sm text-white font-medium">Mustapha Hussein</p>
-              <p className="text-xs opacity-80 text-white">Student</p>
-            </div>
-          </div>
-        </div>
 
         {/* Top grid: Chart, Summary, Tasks */}
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-3">
@@ -105,58 +96,57 @@ export default function Dashboard(): JSX.Element {
           </Card>
 
           {/* Summary */}
-      <Card className="bg-yellow-400 border border-black p-2 rounded-md flex flex-col gap-2 h-40 lg:h-45">
-  {/* Stats legend */}
-  <div className="flex flex-col gap-1">
-    {summaryStats.map((item) => (
-      <div
-        key={item.label}
-        className="flex items-center gap-1 px-1.5 py-0.5 border border-black rounded-sm text-[10px]"
-      >
-        <span className={`w-2 h-2 rounded-full ${item.color}`} />
-        <span className="font-semibold">{item.label}</span>
-      </div>
-    ))}
-  </div>
+          <Card className="bg-yellow-400 border border-black p-2 rounded-md flex flex-col gap-2 h-40 lg:h-45">
+            {/* Stats legend */}
+            <div className="flex flex-col gap-1">
+              {summaryStats.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-1 px-1.5 py-0.5 border border-black rounded-sm text-[10px]"
+                >
+                  <span className={`w-2 h-2 rounded-full ${item.color}`} />
+                  <span className="font-semibold">{item.label}</span>
+                </div>
+              ))}
+            </div>
 
-  {/* Circular percentage with remaining */}
-  <div className="flex justify-center mt-auto">
-    <div className="relative w-12 h-12 flex items-center justify-center">
-      {/* Outer remaining ring */}
-      <svg className="absolute w-full h-full">
-        <circle
-          r="20"
-          cx="50%"
-          cy="50%"
-          strokeWidth="5"
-          fill="transparent"
-          className="text-gray-300"
-          stroke="currentColor"
-        />
-        <circle
-          r="20"
-          cx="50%"
-          cy="50%"
-          strokeWidth="4"
-          fill="transparent"
-          stroke="currentColor"
-          strokeDasharray={125.6} // 2 * PI * 20
-          strokeDashoffset={125.6 - (125.6 * overallPerformance.value) / 100}
-          strokeLinecap="round"
-          className="text-black"
-        />
-      </svg>
+            {/* Circular percentage with remaining */}
+            <div className="flex justify-center mt-auto">
+              <div className="relative w-12 h-12 flex items-center justify-center">
+                {/* Outer remaining ring */}
+                <svg className="absolute w-full h-full">
+                  <circle
+                    r="20"
+                    cx="50%"
+                    cy="50%"
+                    strokeWidth="5"
+                    fill="transparent"
+                    className="text-gray-300"
+                    stroke="currentColor"
+                  />
+                  <circle
+                    r="20"
+                    cx="50%"
+                    cy="50%"
+                    strokeWidth="4"
+                    fill="transparent"
+                    stroke="currentColor"
+                    strokeDasharray={125.6} // 2 * PI * 20
+                    strokeDashoffset={
+                      125.6 - (125.6 * overallPerformance.value) / 100
+                    }
+                    strokeLinecap="round"
+                    className="text-black"
+                  />
+                </svg>
 
-      {/* Center number */}
-      <div className="absolute w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-bold text-[10px]">
-        {overallPerformance.value}%
-      </div>
-
-     
-    </div>
-  </div>
-</Card>
-
+                {/* Center number */}
+                <div className="absolute w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-bold text-[10px]">
+                  {overallPerformance.value}%
+                </div>
+              </div>
+            </div>
+          </Card>
 
           {/* Tasks */}
           <Card className="bg-green-300 border p-2 h-40 transition-shadow hover:shadow-lg">
